@@ -1,0 +1,4 @@
+/bin/
+/state/
+**/state/
+.DS_Store

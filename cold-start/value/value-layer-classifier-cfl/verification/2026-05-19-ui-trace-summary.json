@@ -1,0 +1,18 @@
+{
+  "has_input_pattern": true,
+  "segment_count": 4,
+  "relation_count": 11,
+  "relation_kinds": [
+    "contains_segment",
+    "deterministic_candidate",
+    "l1_falsifiable_relation",
+    "temporal_order"
+  ],
+  "pattern_table_rows": 5,
+  "layers": [
+    "L1",
+    "L1",
+    "L1",
+    "L0"
+  ]
+}

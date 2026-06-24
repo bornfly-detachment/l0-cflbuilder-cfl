@@ -1,0 +1,97 @@
+{
+  "kind": "cflbuilder-l0_relation_dependency_flow",
+  "executor": "cflbuilder-l0-internal-relation-executor",
+  "max_runtime_seconds": 60,
+  "steps": [
+    {
+      "id": "pattern-bootstrap",
+      "rid": "rid:cflbuilder-l0.relation.dependency.pattern-bootstrap",
+      "cfl_id": "p-cfl",
+      "phase": "Pattern",
+      "relation": "same_level_dependency",
+      "cwd": "cold-start/prvs/p-cfl",
+      "command": ["go", "run", "."],
+      "timeout_seconds": 5,
+      "required_verdicts": ["pass"],
+      "stdin_json": {
+        "api": "encode",
+        "store_dir": "../../../State/runtime/p-cfl-pattern-store",
+        "input": {
+          "kind": "cflbuilder-l0-relation-bootstrap",
+          "statement": "CFLbuilder-L0 dependencies are declared by Relation and executed by the internal executor."
+        },
+        "from": {
+          "type": "cfl",
+          "cfl_id": "cflbuilder-l0",
+          "layer": "L0",
+          "cert": "sha256:relation-dependency-flow"
+        },
+        "where": {
+          "project": "CFLbuilder-L0",
+          "session": "relation-executor",
+          "file_path": "Relation/cfl/dependencies.json"
+        },
+        "entropy_threshold": 1.0
+      }
+    },
+    {
+      "id": "relation-protocol",
+      "rid": "rid:cflbuilder-l0.relation.dependency.protocol",
+      "cfl_id": "r-cfl:l0-r-protocol-validate-cfl",
+      "phase": "Relation",
+      "relation": "same_level_dependency",
+      "cwd": "cold-start/prvs/r-cfl",
+      "command": ["go", "run", "./cmd/l0-r-protocol-validate-cfl"],
+      "timeout_seconds": 5,
+      "required_verdicts": ["pass"],
+      "stdin_json": {
+        "protocol": "cfl-stdin-json",
+        "payload": {
+          "raw": "{\"api\":\"encode\",\"store_dir\":\"State/runtime/p-cfl-pattern-store\"}"
+        },
+        "required": ["raw"]
+      }
+    },
+    {
+      "id": "relation-deterministic-tag",
+      "rid": "rid:cflbuilder-l0.relation.dependency.deterministic-tag",
+      "cfl_id": "r-cfl:l0-r-deterministic-tag-cfl",
+      "phase": "Relation",
+      "relation": "same_level_dependency",
+      "cwd": "cold-start/prvs/r-cfl",
+      "command": ["go", "run", "./cmd/l0-r-deterministic-tag-cfl"],
+      "timeout_seconds": 5,
+      "required_verdicts": ["pass"],
+      "stdin_json": {
+        "relation_kind": "dependency",
+        "source": "cfl",
+        "operator": "json-canonicalize"
+      }
+    },
+    {
+      "id": "value-construction",
+      "rid": "rid:cflbuilder-l0.relation.dependency.value-construction",
+      "cfl_id": "value-cfl:l0-v-cfl-construction-cfl",
+      "phase": "Value",
+      "relation": "same_level_dependency",
+      "cwd": "cold-start/prvs/value-cfl",
+      "command": ["go", "run", "./cmd/l0-v-cfl-construction-cfl"],
+      "timeout_seconds": 5,
+      "required_verdicts": ["pass"],
+      "stdin_json": {
+        "max_markdown_lines": 200,
+        "max_pattern_core_value_chars": 100,
+        "max_same_failure_attempts": 3,
+        "max_feedback_silence_seconds": 60,
+        "required_failure_feedback_direction": "bottom_up",
+        "timeout_bug_analysis_required": [
+          "network",
+          "control_component_fault",
+          "relation_blocked",
+          "value_gate_blocked",
+          "model_api_unresponsive"
+        ]
+      }
+    }
+  ]
+}

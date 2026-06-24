@@ -1,0 +1,50 @@
+{
+  "rid_root": "rid:cflbuilder-l0",
+  "entries": [
+    {
+      "rid": "rid:cflbuilder-l0.pattern.contract",
+      "path": "Pattern/contract",
+      "capability": "define CFLbuilder-L0 input/output/refusal contract"
+    },
+    {
+      "rid": "rid:cflbuilder-l0.relation.human",
+      "path": "Relation/human",
+      "capability": "define human interaction and feedback boundary"
+    },
+    {
+      "rid": "rid:cflbuilder-l0.relation.cfl",
+      "path": "Relation/cfl",
+      "capability": "define bottom-up, top-down, and peer CFL relations"
+    },
+    {
+      "rid": "rid:cflbuilder-l0.relation.dependency",
+      "path": "Relation/cfl/dependencies.json",
+      "capability": "define PRVS CFL dependencies executed by the internal Relation executor"
+    },
+    {
+      "rid": "rid:cflbuilder-l0.relation.cfl.inbox",
+      "path": "Relation/cfl/inbox-checklist.json",
+      "capability": "aggregate verification problems as communication feedback without mutating target CFLs"
+    },
+    {
+      "rid": "rid:cflbuilder-l0.relation.chronicle",
+      "path": "Relation/chronicle",
+      "capability": "track RID, failure, timeout, and construction evidence"
+    },
+    {
+      "rid": "rid:cflbuilder-l0.value.checklist",
+      "path": "Value/checklist",
+      "capability": "verify construction constitution gates"
+    },
+    {
+      "rid": "rid:cflbuilder-l0.state.runtime",
+      "path": "State/runtime",
+      "capability": "execute deterministic CLI verification"
+    },
+    {
+      "rid": "rid:cflbuilder-l0.evolution.feedback",
+      "path": "Evolution/feedback",
+      "capability": "hold future bottom-up evolution requests after State is valid"
+    }
+  ]
+}

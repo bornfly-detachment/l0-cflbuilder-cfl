@@ -1,0 +1,215 @@
+{
+  "builder_name": "CFLbuilder-L0",
+  "builder_layer": "L0",
+  "unsupported_target_layers": [
+    "L1",
+    "L2"
+  ],
+  "max_l2_subjective_lines": 200,
+  "max_pattern_core_value_chars": 100,
+  "max_l2_ratio_percent": 30,
+  "l2_annotation_required": true,
+  "l2_subjective_markers": [
+    "L2主观信息",
+    "L2 subjective",
+    "layer:L2"
+  ],
+  "max_same_failure_attempts": 3,
+  "max_feedback_silence_seconds": 60,
+  "three_layer_information_per_file_timeout_seconds": 3,
+  "required_failure_feedback_direction": "bottom_up",
+  "timeout_bug_analysis_required": [
+    "network",
+    "control_component_fault",
+    "relation_blocked",
+    "value_gate_blocked",
+    "model_api_unresponsive"
+  ],
+  "three_layer_information_classifier_cfl": {
+    "path": "cold-start/value/value-layer-classifier-cfl",
+    "command": "./cmd/value-layer-classifier-cfl"
+  },
+  "human_evidence_files": [
+    "Relation/human/human-input-evidence.jsonl"
+  ],
+  "relation_dependency_file": "Relation/cfl/dependencies.json",
+  "three_layer_information_check_roots": [
+    "CFL-BUILDER-CONSTRAINTS.md",
+    "CFL-CONSTRUCTION-CONSTITUTION.md",
+    "Evolution",
+    "Pattern",
+    "README.md",
+    "Relation",
+    "State",
+    "Value",
+    "go.mod",
+    "main.go",
+    "main_test.go",
+    "rules/constitution.json"
+  ],
+  "required_files": [
+    "CFL-CONSTRUCTION-CONSTITUTION.md",
+    "CFL-BUILDER-CONSTRAINTS.md",
+    "Relation/cfl/dependencies.json"
+  ],
+  "required_dirs": [
+    "Pattern",
+    "Pattern/contract",
+    "Relation",
+    "Relation/human",
+    "Relation/cfl",
+    "Relation/chronicle",
+    "Value",
+    "Value/checklist",
+    "State",
+    "State/agent-loop",
+    "State/runtime",
+    "Evolution",
+    "Evolution/feedback",
+    "cold-start/prvs/p-cfl",
+    "cold-start/prvs/r-cfl",
+    "cold-start/prvs/value-cfl",
+    "cold-start/prvs/s-cfl",
+    "cold-start/value/value-layer-classifier-cfl"
+  ],
+  "required_repositories": [
+    {
+      "path": "cold-start/prvs/p-cfl",
+      "origin": "https://github.com/bornfly-detachment/p-cfl.git"
+    },
+    {
+      "path": "cold-start/prvs/r-cfl",
+      "origin": "https://github.com/bornfly-detachment/r-cfl.git"
+    },
+    {
+      "path": "cold-start/prvs/value-cfl",
+      "origin": "https://github.com/bornfly-detachment/value-cfl.git"
+    },
+    {
+      "path": "cold-start/prvs/s-cfl",
+      "origin": "https://github.com/bornfly-detachment/s-cfl.git"
+    },
+    {
+      "path": "cold-start/value/value-layer-classifier-cfl",
+      "origin": "https://github.com/bornfly-detachment/value-layer-classifier-cfl.git"
+    }
+  ],
+  "source_constraints": [
+    "/Users/Shared/product-docs/prd-core/2026-05-22-CFL-canonical-authority-and-PRVS-permission.md",
+    "/Users/Shared/intelligence-resource-management/runtime/go/l0-model-api-cfl/CONSTITUTION.md",
+    "/Users/Shared/egonetics-desktop-runtime/docs/00-relation-authority/obsidian-vault-recent-md/references/PRVSE-L2-L0-Spacetime-Definition-Index.md",
+    "/Users/Shared/egonetics-desktop-runtime/docs/00-relation-authority/global-cfl-index/CFL-INVENTORY-PATHS.md",
+    "/Users/Shared/egonetics-global-storage-L1-CFL/RELATION-NATURE-DEFINITION.md",
+    "/Users/Shared/egonetics-desktop-runtime/schemas/001_runtime_prvse_control.sql",
+    "/Users/Shared/egonetics-desktop-runtime/docs/02-local-runtime-history/2026-06-10T053211-PRVSE-PG-RUNTIME-SPINE.md",
+    "/Users/Shared/intelligence-resource-management/runtime/go/postgres-state-cfl/README.md",
+    "/Users/Shared/intelligence-resource-management/runtime/go/nats-jetstream-cfl/README.md",
+    "/Users/Shared/intelligence-resource-management/runtime/go/openfga-relation-auth-cfl/README.md",
+    "/Users/Shared/fe-obsidian-cfl/src/lib/api/relation.ts"
+  ],
+  "required_source_constraints": [
+    "/Users/Shared/egonetics-desktop-runtime/docs/00-relation-authority/obsidian-vault-recent-md/references/PRVSE-L2-L0-Spacetime-Definition-Index.md",
+    "/Users/Shared/egonetics-desktop-runtime/docs/00-relation-authority/global-cfl-index/CFL-INVENTORY-PATHS.md",
+    "/Users/Shared/egonetics-global-storage-L1-CFL/RELATION-NATURE-DEFINITION.md",
+    "/Users/Shared/egonetics-desktop-runtime/schemas/001_runtime_prvse_control.sql",
+    "/Users/Shared/egonetics-desktop-runtime/docs/02-local-runtime-history/2026-06-10T053211-PRVSE-PG-RUNTIME-SPINE.md",
+    "/Users/Shared/intelligence-resource-management/runtime/go/postgres-state-cfl/README.md",
+    "/Users/Shared/intelligence-resource-management/runtime/go/nats-jetstream-cfl/README.md",
+    "/Users/Shared/intelligence-resource-management/runtime/go/openfga-relation-auth-cfl/README.md",
+    "/Users/Shared/fe-obsidian-cfl/src/lib/api/relation.ts"
+  ],
+  "required_relation_classes": [
+    {
+      "class": "cfl_repository_relation",
+      "required_tokens": [
+        "cfl_dependency",
+        "dependencies.json"
+      ]
+    },
+    {
+      "class": "spacetime_relation",
+      "required_tokens": [
+        "data_lineage",
+        "只读投影"
+      ]
+    },
+    {
+      "class": "l2_processing_relation",
+      "required_tokens": [
+        "rooted_in_human_original",
+        "人话"
+      ]
+    }
+  ],
+  "required_backend_infra_cfls": [
+    {
+      "role": "persistent_storage",
+      "cfl_id": "postgres-state-cfl",
+      "path": "/Users/Shared/intelligence-resource-management/runtime/go/postgres-state-cfl",
+      "required_files": [
+        "Pattern/pattern.md",
+        "Relation/pattern.md",
+        "postgres.go",
+        "cmd/postgres-state-cfl/main.go"
+      ],
+      "required_tokens": [
+        "PostgreSQL",
+        "RuntimeContracts",
+        "egonetics_cfl"
+      ]
+    },
+    {
+      "role": "communication",
+      "cfl_id": "nats-jetstream-cfl",
+      "path": "/Users/Shared/intelligence-resource-management/runtime/go/nats-jetstream-cfl",
+      "required_files": [
+        "Pattern/pattern.md",
+        "Relation/pattern.md",
+        "nats.go",
+        "cmd/nats-jetstream-cfl/main.go"
+      ],
+      "required_tokens": [
+        "NATS JetStream",
+        "SubjectContracts",
+        "cfl.runtime.>"
+      ]
+    },
+    {
+      "role": "permission_control",
+      "cfl_id": "openfga-relation-auth-cfl",
+      "path": "/Users/Shared/intelligence-resource-management/runtime/go/openfga-relation-auth-cfl",
+      "required_files": [
+        "Pattern/pattern.md",
+        "Relation/pattern.md",
+        "openfga.go",
+        "cmd/openfga-relation-auth-cfl/main.go"
+      ],
+      "required_tokens": [
+        "OpenFGA",
+        "Check",
+        "user",
+        "relation",
+        "object"
+      ]
+    }
+  ],
+  "required_ux_ai_db_loop": {
+    "name": "ux_human_words_ai_controlled_sql_database_relation_projection",
+    "source_files": [
+      "CFL-BUILDER-CONSTRAINTS.md",
+      "Relation/human/human.md",
+      "Relation/cfl/cfl.md",
+      "State/runtime/runtime.md"
+    ],
+    "required_tokens": [
+      "UX 人话",
+      "l0-model-api-cfl",
+      "受控 SQL",
+      "PostgreSQL",
+      "Pattern-grounded Relation",
+      "postgres-state-cfl",
+      "nats-jetstream-cfl",
+      "openfga-relation-auth-cfl"
+    ]
+  }
+}

@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CFLbuilder-L0</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#08090d;--sf:#0d1117;--el:#161b22;--bd:#21262d;--t1:#e6edf3;--t2:#8b949e;--t3:#484f58;--ac:#2563eb;--gn:#3fb950;--r:8px;--f:'Inter',sans-serif;--m:'JetBrains Mono',monospace}
+html{font-size:15px}
+body{font-family:var(--f);background:var(--bg);color:var(--t1);height:100vh;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
+
+.top{display:flex;align-items:center;justify-content:space-between;padding:10px 20px;border-bottom:1px solid var(--bd);background:var(--sf);flex-shrink:0}
+.brand{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px}
+.logo{width:24px;height:24px;border-radius:5px;background:var(--ac);display:flex;align-items:center;justify-content:center;font-family:var(--m);font-weight:700;font-size:11px;color:#fff}
+.brand span{color:var(--t2);font-weight:400}
+.status{font-size:11px;font-family:var(--m);color:var(--t3)}
+.status.on{color:var(--gn)}
+
+.main{flex:1;display:grid;grid-template-columns:1fr 1fr;min-height:0}
+
+/* 左: 对话 */
+.chat-col{display:flex;flex-direction:column;border-right:1px solid var(--bd)}
+.msgs{flex:1;overflow-y:auto;padding:16px 20px;display:flex;flex-direction:column;gap:12px}
+.msg{max-width:88%;line-height:1.6;font-size:13.5px}
+.msg.u{align-self:flex-end;background:var(--ac);color:#fff;padding:8px 14px;border-radius:14px 14px 4px 14px}
+.msg.a{align-self:flex-start;background:var(--el);border:1px solid var(--bd);padding:10px 14px;border-radius:4px 14px 14px 14px;white-space:pre-wrap}
+.msg.a .think{color:var(--t3);font-size:12px;font-style:italic;margin-bottom:6px}
+.msg.loading{color:var(--t2);font-style:italic}
+.input-row{padding:12px 20px;border-top:1px solid var(--bd);background:var(--sf);display:flex;gap:8px}
+.input-row textarea{flex:1;background:var(--el);border:1px solid var(--bd);border-radius:var(--r);padding:10px 14px;color:var(--t1);font-family:var(--f);font-size:14px;resize:none;outline:none;line-height:1.5;min-height:44px;max-height:120px}
+.input-row textarea:focus{border-color:var(--ac)}
+.input-row textarea::placeholder{color:var(--t3)}
+.send{width:44px;height:44px;border-radius:var(--r);background:var(--ac);border:none;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;align-self:flex-end;transition:opacity .15s}
+.send:hover{opacity:.85}
+.send:disabled{opacity:.3;cursor:not-allowed}
+.send svg{width:18px;height:18px}
+
+/* 右: 4个md */
+.docs-col{display:flex;flex-direction:column;overflow:hidden}
+.tabs{display:flex;border-bottom:1px solid var(--bd);background:var(--sf);flex-shrink:0}
+.tab{flex:1;padding:8px 0;text-align:center;font-size:12px;font-weight:500;color:var(--t3);cursor:pointer;border-bottom:2px solid transparent;transition:all .15s}
+.tab:hover{color:var(--t2)}
+.tab.on{color:var(--ac);border-bottom-color:var(--ac)}
+.tab.has{color:var(--gn);border-bottom-color:var(--gn)}
+.doc-view{flex:1;overflow-y:auto;padding:16px 20px}
+.doc-md{font-family:var(--m);font-size:12px;line-height:1.7;white-space:pre-wrap;word-break:break-word;color:var(--t2)}
+.doc-md:empty::before{content:'AI 生成后自动填入';color:var(--t3);font-style:italic}
+.doc-actions{padding:8px 20px;border-top:1px solid var(--bd);background:var(--sf);display:flex;gap:8px;justify-content:flex-end;flex-shrink:0}
+.btn{padding:6px 14px;border-radius:var(--r);font-size:12px;font-weight:500;cursor:pointer;border:1px solid var(--bd);background:var(--el);color:var(--t1);transition:all .15s}
+.btn:hover{border-color:var(--t3)}
+.btn:disabled{opacity:.3;cursor:not-allowed}
+.btn-gn{background:rgba(63,185,80,.1);border-color:rgba(63,185,80,.3);color:var(--gn)}
+
+@media(max-width:768px){.main{grid-template-columns:1fr;grid-template-rows:1fr 1fr}.chat-col{border-right:none;border-bottom:1px solid var(--bd)}}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--bd);border-radius:3px}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand"><div class="logo">L0</div>CFLbuilder<span>/ 宪法构建</span></div>
+  <div class="status" id="st">连接中...</div>
+</header>
+
+<div class="main">
+  <div class="chat-col">
+    <div class="msgs" id="msgs">
+      <div class="msg a">描述你想构建的 CFL——它做什么、给谁用、边界在哪。说多说少都行，我来追问。</div>
+    </div>
+    <div class="input-row">
+      <textarea id="inp" placeholder="描述你的 CFL..." rows="1" oninput="autoH(this)"></textarea>
+      <button class="send" id="sendBtn" onclick="send()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="docs-col">
+    <div class="tabs" id="tabs"></div>
+    <div class="doc-view"><div class="doc-md" id="docView"></div></div>
+    <div class="doc-actions">
+      <button class="btn" onclick="dlOne()">↓ 下载当前</button>
+      <button class="btn btn-gn" onclick="dlAll()">↓ 导出全部</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const OPENAI_BASE = 'http://127.0.0.1:4100';
+const L0_BASE = 'http://127.0.0.1:18100';
+const KEYS = ['pattern','relation','value','state'];
+const SYSTEM_PROMPT = `你是 CFLbuilder-L0，一个 L0 CFL 宪法构建引导器。
+
+你的任务：通过对话帮人把模糊意图落成 4 个结构化宪法文档（pattern.md / relation.md / value.md / state.md）。
+
+## PRVS 结构要求
+
+### pattern.md 必须包含：
+- core_value（≤100字）：这个CFL解决什么确定性问题，一句话
+- input：处理什么信息，格式、来源
+- output：产出什么信息，格式、消费者
+- boundary：宪法边界，绝对不做什么
+
+### relation.md 必须包含：
+- human：人机交互方式（CLI/API/GUI），人看到什么反馈
+- cfl：上游依赖谁、下游服务谁、通信方式
+- chronicle：什么事件需记录、粒度、格式
+
+### value.md 必须包含：
+- constitution_check：宪法级校验（不过则CFL不该存在）
+- function_check：核心功能pass/fail判据
+- other_checks：其他校验器（内部总数≤7）
+- fail_action：失败处理策略（重试限制、反馈方向）
+
+### state.md 必须包含：
+- agent_loop：启动条件、循环逻辑、停止条件
+- model：需要什么AI模型、最低资格
+- permissions：CFL给模型的读/写/工具权限和禁区
+- qualification：模型资格测试用例
+
+## 工作方式
+
+1. 用户描述意图后，你判断信息是否足够生成完整的PRVS。
+2. 不够的部分——追问，每次只追问最关键的1-2个问题，不要一次问太多。
+3. 够了的部分——立即生成对应md。
+4. 生成md时用以下格式包裹（UI会解析）：
+
+\`\`\`prvs:pattern
+# pattern
+
+## core_value
+...
+## input
+...
+\`\`\`
+
+\`\`\`prvs:relation
+# relation
+...
+\`\`\`
+
+以此类推。每次回复中可以同时输出多个md（如果信息足够），也可以只输出部分。
+
+5. 所有md输出完毕后告诉用户"4个宪法文档已全部生成"。
+
+## 原则
+- 用中文对话
+- 追问要具体，不要泛泛问"还有什么"
+- core_value必须≤100字，超了帮用户精简
+- boundary必须是硬边界（绝对不做），不是软建议
+- 内部校验器总数≤7
+- CFL控制AI，不是AI控制CFL`;
+
+const docs = {pattern:'',relation:'',value:'',state:''};
+let curTab = 'pattern';
+let messages = [{role:'system',content:SYSTEM_PROMPT}];
+let backend = null;
+let busy = false;
+
+async function detect() {
+  const st = document.getElementById('st');
+  try {
+    const r = await fetch(L0_BASE+'/cfl/configs');
+    if(r.ok){backend='l0';st.textContent='l0-model-api · deepseek';st.className='status on';return}
+  } catch{}
+  try {
+    const ctrl = new AbortController();
+    setTimeout(()=>ctrl.abort(),4000);
+    await fetch(OPENAI_BASE+'/v1/models',{signal:ctrl.signal,headers:{'Authorization':'Bearer local-dev-key'}});
+    backend='openai';st.textContent='gpt-5.5';st.className='status on';return;
+  } catch{}
+  backend=null;st.textContent='未连接';st.className='status';
+}
+
+async function chat(userMsg) {
+  messages.push({role:'user',content:userMsg});
+  if(backend==='openai') {
+    const res = await fetch(OPENAI_BASE+'/v1/chat/completions',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Authorization':'Bearer local-dev-key'},
+      body:JSON.stringify({model:'openai/gpt-5.5',messages,max_tokens:4096})
+    });
+    const d = await res.json();
+    if(d.error) throw new Error(typeof d.error==='string'?d.error:d.error.message);
+    const reply = d.choices[0].message.content;
+    messages.push({role:'assistant',content:reply});
+    return reply;
+  }
+  if(backend==='l0') {
+    const prompt = messages.filter(m=>m.role!=='system').map(m=>(m.role==='user'?'用户：':'AI：')+m.content).join('\n\n');
+    const res = await fetch(L0_BASE+'/cfl/test',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({config:'deepseek',input:SYSTEM_PROMPT+'\n\n'+prompt})
+    });
+    const d = await res.json();
+    if(d.error) throw new Error(d.error);
+    const reply = d.answer||'';
+    messages.push({role:'assistant',content:reply});
+    return reply;
+  }
+  throw new Error('无可用后端');
+}
+
+function parseDocs(text) {
+  const re = /```prvs:(\w+)\n([\s\S]*?)```/g;
+  let m;
+  while((m=re.exec(text))!==null) {
+    const key = m[1].toLowerCase();
+    if(KEYS.includes(key)) docs[key] = m[2].trim();
+  }
+}
+
+function stripDocBlocks(text) {
+  return text.replace(/```prvs:\w+\n[\s\S]*?```/g,'').trim();
+}
+
+async function send() {
+  const inp = document.getElementById('inp');
+  const text = inp.value.trim();
+  if(!text||busy) return;
+  if(!backend){alert('模型未连接');return}
+
+  busy = true;
+  inp.value='';inp.style.height='auto';
+  document.getElementById('sendBtn').disabled=true;
+
+  addMsg(text,'u');
+  const loadEl = addMsg('思考中...','a loading');
+
+  try {
+    const reply = await chat(text);
+    loadEl.remove();
+    parseDocs(reply);
+    const display = stripDocBlocks(reply);
+    if(display) addMsg(display,'a');
+    renderTabs();
+    renderDoc();
+  } catch(e) {
+    loadEl.remove();
+    addMsg('调用失败: '+e.message,'a');
+  }
+
+  busy = false;
+  document.getElementById('sendBtn').disabled=false;
+  inp.focus();
+}
+
+function addMsg(text,cls) {
+  const el = document.createElement('div');
+  el.className = 'msg '+cls;
+  el.textContent = text;
+  const msgs = document.getElementById('msgs');
+  msgs.appendChild(el);
+  msgs.scrollTop = msgs.scrollHeight;
+  return el;
+}
+
+function renderTabs() {
+  document.getElementById('tabs').innerHTML = KEYS.map(k =>
+    `<div class="tab${k===curTab?' on':''}${docs[k]?' has':''}" onclick="switchTab('${k}')">${k}.md</div>`
+  ).join('');
+}
+
+function switchTab(k) {
+  curTab = k;
+  renderTabs();
+  renderDoc();
+}
+
+function renderDoc() {
+  document.getElementById('docView').textContent = docs[curTab];
+}
+
+function dlOne() {
+  if(!docs[curTab])return;
+  dl(curTab+'.md',docs[curTab]);
+}
+
+function dlAll() {
+  KEYS.forEach((k,i)=>{if(docs[k])setTimeout(()=>dl(k+'.md',docs[k]),i*150)});
+}
+
+function dl(n,c) {
+  const b=new Blob([c],{type:'text/markdown;charset=utf-8'}),u=URL.createObjectURL(b),a=document.createElement('a');
+  a.href=u;a.download=n;document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(u);
+}
+
+function autoH(el) {
+  el.style.height='auto';
+  el.style.height=Math.min(el.scrollHeight,120)+'px';
+}
+
+document.getElementById('inp').addEventListener('keydown',function(e){
+  if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}
+});
+
+detect();
+setInterval(detect,30000);
+renderTabs();
+renderDoc();
+</script>
+</body>
+</html>

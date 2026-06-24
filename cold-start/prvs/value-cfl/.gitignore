@@ -1,0 +1,22 @@
+# build artifacts
+/bin/
+*.exe
+# directly-built binaries（cmd/<name>/ 编译到当前目录的 fallback）
+/l0-v-*-cfl
+/l1-v-*-cfl
+/l2-v-*-cfl
+/cfl-v-*-cfl
+
+# state / runtime data
+/state/
+/inbox/
+/budget/
+*.jsonl
+*.tmp
+
+# editor / OS
+.DS_Store
+.idea/
+.vscode/
+
+.value-cfl-state/

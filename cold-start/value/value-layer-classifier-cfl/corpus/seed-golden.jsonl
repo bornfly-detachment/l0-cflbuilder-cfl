@@ -1,0 +1,15 @@
+{"input":"2+2=4","layers":["L0"]}
+{"input":"2+2=5","layers":["L0"]}
+{"input":"true","layers":["L0"]}
+{"input":"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","layers":["L0"]}
+{"input":"{\"a\":1}","layers":["L0"]}
+{"input":"GoFiber 性能比 Echo 好","layers":["L1"]}
+{"input":"用户在暗色模式下 retention 比浅色高 12%","layers":["L1"]}
+{"input":"p99 延迟 250ms","layers":["L1"]}
+{"input":"QPS 1000 持续 24 小时","layers":["L1"]}
+{"input":"命中率 87%","layers":["L1"]}
+{"input":"把 src/foo.go 拆开","layers":["L2"]}
+{"input":"这段代码不够优雅","layers":["L2"]}
+{"input":"我觉得 GoFiber 更好","layers":["L2"]}
+{"input":"GoFiber 更好","layers":["L2"]}
+{"input":"评估前面这段文字的 Token数量","layers":["L2"]}

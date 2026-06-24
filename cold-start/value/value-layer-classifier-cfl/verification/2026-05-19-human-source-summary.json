@@ -1,0 +1,26 @@
+{
+  "all_from_type": [
+    "human",
+    "human",
+    "human"
+  ],
+  "all_origin": [
+    "human",
+    "human",
+    "human"
+  ],
+  "all_qualification": [
+    "candidate",
+    "candidate",
+    "candidate"
+  ],
+  "constructed_by": [
+    "value-layer-classifier-cfl",
+    "value-layer-classifier-cfl",
+    "value-layer-classifier-cfl"
+  ],
+  "layers": [
+    "L1",
+    "L0"
+  ]
+}

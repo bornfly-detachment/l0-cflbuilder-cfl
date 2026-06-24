@@ -1,0 +1,38 @@
+{
+  "at": "2026-05-19T10:03:38Z",
+  "commands": [
+    "go test ./...",
+    "go build -o bin/value-layer-classifier-cfl ./cmd/value-layer-classifier-cfl",
+    "curl /health",
+    "curl /classify",
+    "curl /feedback"
+  ],
+  "health": {
+    "ok": true,
+    "runtime": "value-layer-classifier-cfl",
+    "version": "value-layer-classifier-cfl/v0.2.0"
+  },
+  "classify_layers": [
+    "L2",
+    "L1",
+    "L0",
+    "L2",
+    "L1"
+  ],
+  "classify_expected": [
+    "L2",
+    "L1",
+    "L0",
+    "L2",
+    "L1"
+  ],
+  "feedback_mismatches": [
+    {
+      "text": "GoFiber 更好",
+      "predicted": "L2",
+      "expected": "L1",
+      "reason": "elimination default — preserve precision; collect correction if this should be L1"
+    }
+  ],
+  "chronicle_appended": true
+}

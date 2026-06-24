@@ -1,0 +1,35 @@
+{
+  "kind": "cflbuilder-l0_relation_executor_trace",
+  "executor": "cflbuilder-l0-internal-relation-executor",
+  "generated_at": "2026-06-04T10:25:56Z",
+  "results": [
+    {
+      "id": "pattern-bootstrap",
+      "rid": "rid:cflbuilder-l0.relation.dependency.pattern-bootstrap",
+      "cfl_id": "p-cfl",
+      "phase": "Pattern",
+      "verdict": "pass"
+    },
+    {
+      "id": "relation-protocol",
+      "rid": "rid:cflbuilder-l0.relation.dependency.protocol",
+      "cfl_id": "r-cfl:l0-r-protocol-validate-cfl",
+      "phase": "Relation",
+      "verdict": "pass"
+    },
+    {
+      "id": "relation-deterministic-tag",
+      "rid": "rid:cflbuilder-l0.relation.dependency.deterministic-tag",
+      "cfl_id": "r-cfl:l0-r-deterministic-tag-cfl",
+      "phase": "Relation",
+      "verdict": "pass"
+    },
+    {
+      "id": "value-construction",
+      "rid": "rid:cflbuilder-l0.relation.dependency.value-construction",
+      "cfl_id": "value-cfl:l0-v-cfl-construction-cfl",
+      "phase": "Value",
+      "verdict": "pass"
+    }
+  ]
+}

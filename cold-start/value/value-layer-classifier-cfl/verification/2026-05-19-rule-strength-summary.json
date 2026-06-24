@@ -1,0 +1,25 @@
+{
+  "score_semantics": "rule_strength, not calibrated probability",
+  "segment_fields": [
+    {
+      "layer": "L1",
+      "rule_strength": 0.96,
+      "confidence_alias": 0.96
+    },
+    {
+      "layer": "L0",
+      "rule_strength": 1,
+      "confidence_alias": 1
+    }
+  ],
+  "evidence_first_fields": [
+    {
+      "rule_strength": 1,
+      "confidence_alias": 1
+    },
+    {
+      "rule_strength": 1,
+      "confidence_alias": 1
+    }
+  ]
+}

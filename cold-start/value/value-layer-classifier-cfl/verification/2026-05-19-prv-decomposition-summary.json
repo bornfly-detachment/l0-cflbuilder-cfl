@@ -1,0 +1,61 @@
+{
+  "input_pattern": {
+    "from": {
+      "type": "human"
+    },
+    "where": {
+      "project": "value-layer-classifier-cfl",
+      "session": "classification"
+    },
+    "metadata": {
+      "origin": "human",
+      "qualification": "candidate",
+      "physical": "json_object",
+      "constructed_by": "value-layer-classifier-cfl",
+      "kind": "value-layer-input",
+      "entropy": 5.172337,
+      "density": 0.042747
+    },
+    "content_hash": "sha256:51d831b43aa39e1a28f4dd7d7e0534278507d8145643b5e4c7ae4343f7f582a5",
+    "record_hash": "sha256:6a23f51ef860c194b8a1460071184b410666584f0cb779c4375e973e32c385ad"
+  },
+  "segments": [
+    {
+      "text": "我是人，我是碳基生命",
+      "layer": "L1",
+      "pattern_ref": "sha256:d7bcb64ca242f55e7d7cb682e8b45649b06ab341a950bbe804f379625da47ab6",
+      "first_evidence": "pattern_construction"
+    },
+    {
+      "text": "把 src/foo.go 拆开",
+      "layer": "L2",
+      "pattern_ref": "sha256:aca4998d5e5b0cdf2e12ab43000c7f09169cce3e0cab623a571c936947ead993",
+      "first_evidence": "pattern_construction"
+    },
+    {
+      "text": "GoFiber 性能比 Echo 好",
+      "layer": "L1",
+      "pattern_ref": "sha256:69e9818c7b222c4f8fcdaabb465b26be2901e37ad241f114ee54b52e7feb5277",
+      "first_evidence": "pattern_construction"
+    },
+    {
+      "text": "2+2=4",
+      "layer": "L0",
+      "pattern_ref": "sha256:17c5a64180a0ecae8dbfed2756fe132cd93c84f45eb53773e3910f4c3552adbb",
+      "first_evidence": "pattern_construction"
+    }
+  ],
+  "relation_kinds": [
+    "contains_segment",
+    "deterministic_candidate",
+    "l1_falsifiable_relation",
+    "l2_blocker_relation",
+    "temporal_order"
+  ],
+  "relations_count": 11,
+  "layer_count": {
+    "L0": 1,
+    "L1": 2,
+    "L2": 1
+  }
+}

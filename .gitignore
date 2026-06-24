@@ -1,0 +1,5 @@
+# Compiled binary (regenerate with `go build`)
+/cflbuilder-l0
+
+# OS / editor
+.DS_Store

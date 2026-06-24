@@ -1,0 +1,17 @@
+# build artifacts
+/bin/
+*.exe
+# directly-built binaries (cmd/<name>/ fallback)
+/l1-s-*-cfl
+
+# state / runtime data
+/state/
+/inbox/
+/budget/
+*.jsonl
+*.tmp
+
+# editor / OS
+.DS_Store
+.idea/
+.vscode/

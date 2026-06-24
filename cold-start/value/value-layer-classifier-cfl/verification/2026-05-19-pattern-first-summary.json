@@ -1,0 +1,28 @@
+{
+  "input_pattern_verdict": "pass",
+  "input_pattern_ref_prefix": "sha256:7ea156e1371668420",
+  "segment_layers": [
+    "L1",
+    "L1",
+    "L1",
+    "L0"
+  ],
+  "segment_pattern_verdicts": [
+    "pass",
+    "pass",
+    "pass",
+    "pass"
+  ],
+  "relation_kinds": [
+    "contains_segment",
+    "deterministic_candidate",
+    "l1_falsifiable_relation",
+    "temporal_order"
+  ],
+  "evidence_first_kinds": [
+    "pattern_construction",
+    "pattern_construction",
+    "pattern_construction",
+    "pattern_construction"
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "pattern_count": 3,
+  "all_have_from": true,
+  "all_have_when": true,
+  "all_have_where": true,
+  "all_have_what": true,
+  "all_have_metadata": true,
+  "all_have_content_hash": true,
+  "all_have_record_hash": true,
+  "sample_input_pattern": {
+    "scope": "input",
+    "text": "GoFiber 性能比 Echo 好。2+2=4。",
+    "pattern_ref": "sha256:560f4bb9e734327177301a3bae239b4e93f8fefd4cc303f002f85981e5a28939",
+    "content_hash": "sha256:560f4bb9e734327177301a3bae239b4e93f8fefd4cc303f002f85981e5a28939",
+    "prev_hash": "sha256:90d2eb5197c63494265cadbe3d237e758b90546c8a454e6947ece1bb365f3f73",
+    "record_hash": "sha256:436dc6e1525bd4d2b2518e53fada9a0b26f60d78a8a08ee6f5504592325ac20f",
+    "verdict": "pass",
+    "from": {
+      "cert": "local-pattern-construction",
+      "cfl_id": "value-layer-classifier-cfl",
+      "layer": "L1",
+      "type": "cfl"
+    },
+    "when": 1779188079704372000,
+    "where": {
+      "project": "value-layer-classifier-cfl",
+      "session": "classification"
+    },
+    "what": {
+      "scope": "input",
+      "text": "GoFiber 性能比 Echo 好。2+2=4。"
+    },
+    "metadata": {
+      "density": 0.072537,
+      "emergent_keys": [
+        "scope",
+        "text"
+      ],
+      "entropy": 4.642371,
+      "field_count": 2,
+      "input_sha256": "sha256:a6e2e1f9bce6fb24948ef67ba3bb48b566a4da0b402f9df64a960e8c3a368714",
+      "kind": "value-layer-input",
+      "origin": "cfl",
+      "physical": "json_object",
+      "qualification": "candidate",
+      "token_distribution": {
+        "2": 0.2,
+        "4": 0.1,
+        "echo": 0.1,
+        "gofiber": 0.1,
+        "input": 0.1,
+        "scope": 0.1,
+        "text": 0.1,
+        "好": 0.1,
+        "性能比": 0.1
+      }
+    }
+  }
+}
